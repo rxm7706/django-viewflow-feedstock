@@ -2,11 +2,10 @@
 schema_version: 1
 
 context:
-  name: django-viewflow
   version: "2.5.0"
 
 package:
-  name: ${{ name|lower }}
+  name: django-viewflow
   version: ${{ version }}
 
 source:
@@ -20,19 +19,24 @@ build:
 
 requirements:
   host:
-    - python 3.10.*
+    - python ${{ python_min }}.*
     - pip
     - setuptools
   run:
     - python >=${{ python_min }}
-    - django >=4.2
+    - django >=5.2
+    - django-jsonstore >=26.7.0
     - django-filter >=2.3.0
+    - django-fsm >=5.0.0,<6
 
 tests:
   - requirements:
       run:
         - pip
         - python ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
     script:
       - python -c "import django; from django.conf import settings; settings.configure(DEBUG=True,INSTALLED_APPS=['viewflow']); django.setup(); import viewflow; import viewflow.apps; import viewflow.conf; import viewflow.contrib; import viewflow.fields; import viewflow.forms; import viewflow.fsm; import viewflow.jsonstore; import viewflow.locale; import viewflow.management; import viewflow.middleware; import viewflow.static; import viewflow.templates; import viewflow.templatetags; import viewflow.urls; import viewflow.utils; import viewflow.views; import viewflow.workflow"
       - pip check
